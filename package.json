@@ -1,0 +1,14 @@
+{
+  "name": "quantum-scalper-pro-enhanced",
+  "version": "2.0.0",
+  "description": "Enhanced Quantum Scalper Pro bot for Deriv/Binary.com with improved technical analysis and robotic UI.",
+  "main": "script.js",
+  "scripts": {
+    "start": "echo 'Open index.html in your browser to run the bot.'"
+  },
+  "dependencies": {
+    "technicalindicators": "^3.1.0"
+  },
+  "author": "",
+  "license": "ISC"
+}

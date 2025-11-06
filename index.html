@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum Scalper Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="dashboard">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <h1>QUANTUM SCALPER <span class="pro">PRO</span></h1>
+        <div class="status-indicator" id="connStatus">DISCONNECTED</div>
+      </div>
+      <div class="account-info">
+        <div class="balance">
+          <span>BALANCE:</span>
+          <span id="balance">0.00 USD</span>
+        </div>
+        <div class="account">
+          <span>ACCOUNT:</span>
+          <span id="accountId">Not connected</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="grid-container">
+      <!-- Connection Panel -->
+      <section class="card connect-panel">
+        <h2><span class="icon">🔌</span> API CONNECTION</h2>
+        <div class="input-group">
+          <input type="password" id="token" placeholder="Enter Deriv API Token">
+          <button id="btnConnect">CONNECT</button>
+        </div>
+        <div class="token-info">
+          <p>Get API token from Deriv account settings</p>
+        </div>
+      </section>
+
+      <!-- Trading Controls -->
+      <section class="card controls-panel">
+        <h2><span class="icon">⚙️</span> TRADING CONTROLS</h2>
+        <div class="control-group">
+          <div class="control-row">
+            <label for="marketSelect">MARKETS</label>
+            <select id="marketSelect" multiple size="5">
+              <option value="R_10" selected>Volatility 10 Index</option>
+              <option value="R_25" selected>Volatility 25 Index</option>
+              <option value="R_50" selected>Volatility 50 Index</option>
+              <option value="R_75" selected>Volatility 75 Index</option>
+              <option value="R_100" selected>Volatility 100 Index</option>
+            </select>
+            <small>Hold CTRL to select multiple</small>
+          </div>
+
+          <div class="control-row">
+            <label for="stake">STAKE (USD)</label>
+            <input type="number" id="stake" min="0.35" step="0.01" value="1.00">
+          </div>
+
+          <div class="control-row">
+            <label for="tp">TAKE PROFIT (USD)</label>
+            <input type="number" id="tp" min="0" step="0.01" value="10.00">
+          </div>
+
+          <div class="control-row">
+            <label for="sl">STOP LOSS (USD)</label>
+            <input type="number" id="sl" min="0" step="0.01" value="10.00">
+          </div>
+
+          <div class="control-row">
+            <label for="mart">MARTINGALE FACTOR</label>
+            <input type="number" id="mart" min="1.0" step="0.1" value="1.2">
+          </div>
+
+          <!-- Strategy Parameters -->
+          <div class="control-row">
+            <label for="rsiThreshold">RSI THRESHOLD</label>
+            <input type="number" id="rsiThreshold" min="0" max="100" value="50">
+          </div>
+
+          <div class="control-row">
+            <label for="confidenceThreshold">CONFIDENCE THRESHOLD (%)</label>
+            <input type="number" id="confidenceThreshold" min="50" max="100" value="60">
+          </div>
+
+          <!-- Cooldown Settings -->
+          <div class="control-row">
+            <label for="cooldown">COOLDOWN (SECONDS)</label>
+            <input type="number" id="cooldown" min="5" max="120" value="15">
+          </div>
+
+          <div class="control-row">
+            <label for="minDataPoints">MIN DATA POINTS</label>
+            <input type="number" id="minDataPoints" min="30" max="100" value="50">
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button id="btnStart" class="primary" disabled>START TRADING</button>
+          <button id="btnStop" class="danger" disabled>STOP</button>
+        </div>
+      </section>
+
+      <!-- Trading Signals -->
+      <section class="card signals-panel">
+        <h2><span class="icon">📡</span> TRADING SIGNALS</h2>
+        <div class="signal-display">
+          <div class="signal-status">
+            <div class="signal-label">CURRENT SIGNAL</div>
+            <div class="signal-value" id="signalStatus">WAITING</div>
+          </div>
+          <div class="indicators">
+              <div class="indicators">
+            <div class="indicator">
+              <span>EMA (20):</span>
+              <span id="ema20">--</span>
+            </div>
+            <div class="indicator">
+              <span>RSI (14):</span>
+              <span id="rsi">--</span>
+            </div>
+            <div class="indicator">
+              <span>MACD:</span>
+              <span id="macd">--</span>
+            </div>
+            <div class="indicator">
+              <span>STOCHASTIC:</span>
+              <span id="stoch">--</span>
+            </div>
+          </div>v>
+        </div>
+        <div class="symbol-status" id="symbolStatus">
+          <!-- Will be populated by JS -->
+        </div>
+      </section>
+
+      <!-- Statistics -->
+      <section class="card stats-panel">
+        <h2><span class="icon">📊</span> TRADE STATISTICS</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="totalTrades">0</div>
+            <div class="stat-label">TOTAL TRADES</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="wins">0</div>
+            <div class="stat-label">WINS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="losses">0</div>
+            <div class="stat-label">LOSSES</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="winRate">0%</div>
+            <div class="stat-label">WIN RATE</div>
+          </div>
+          <div class="stat-card profit">
+            <div class="stat-value" id="pl">0.00</div>
+            <div class="stat-label">PROFIT/LOSS (USD)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Logs -->
+      <section class="card logs-panel">
+        <h2><span class="icon">📝</span> TRADING LOGS</h2>
+        <div class="log-controls">
+          <button id="clearLogs">CLEAR LOGS</button>
+        </div>
+        <div class="log-box" id="logBox">
+          <div class="log-entry">[System] Quantum Scalper Pro initialized</div>
+        </div>
+      </section>
+
+      <!-- Trade History -->
+      <section class="card history-panel">
+        <h2><span class="icon">🔄</span> TRADE HISTORY</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Time</th>
+                <th>Symbol</th>
+                <th>Type</th>
+                <th>Result</th>
+                <th>P/L</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="tradeHistory">
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Include the technicalindicators library from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/technicalindicators@3.1.0/dist/browser.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
